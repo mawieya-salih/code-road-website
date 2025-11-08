@@ -1,0 +1,172 @@
+
+/* الألوان الحيوية: استخدمت متغيرات (CSS Variables) لسهولة التغيير */
+:root {
+    --primary-color: #FF5733; /* برتقالي حيوي */
+    --secondary-color: #33FFB5; /* أخضر مائي زاهي */
+    --accent-color-blue: #33A1FF; /* أزرق سماوي لطيف */
+    --accent-color-yellow: #FFD700; /* أصفر مشرق */
+    --text-color: #2c3e50; /* لون نص داكن لقراءة مريحة */
+    --background-light: #f4f6f9; /* خلفية فاتحة جدًا */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* استخدام خط عربي واضح */
+    font-family: 'Changa', sans-serif; 
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    text-align: right; /* لجعل النص يبدأ من اليمين (لغة عربية) */
+}
+
+/* --- الهيدر (العنوان) --- */
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+/* --- المحتوى الرئيسي --- */
+.main-content {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* قسم الترحيب */
+.hero {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+    border-top: 5px solid var(--accent-color-blue);
+}
+
+.hero h2 {
+    color: var(--primary-color);
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #27e0a0; /* لون أغمق قليلاً عند التمرير */
+}
+
+/* --- تصميم سكراتش المبسَّط (CSS-Only Scratch Blocks) --- */
+.scratch-design {
+    padding: 30px;
+    background-color: #e8f5e9; /* خلفية لطيفة لقسم سكراتش */
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.scratch-design h3 {
+    color: var(--accent-color-blue);
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.8em;
+}
+
+.scratch-block {
+    /* الشكل الأساسي للكتلة */
+    display: flex;
+    align-items: center;
+    width: fit-content; /* عرض بحجم المحتوى */
+    margin: 10px 0 10px 50px; /* مسافة من اليمين و الأسفل */
+    padding: 10px 15px;
+    color: white;
+    font-weight: 700;
+    border-radius: 8px; /* حواف مستديرة */
+    position: relative;
+    cursor: grab; /* مؤشر جذاب */
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.block-icon {
+    margin-left: 10px;
+    font-size: 1.2em;
+}
+
+/* ألوان مختلفة لكل نوع من الكتل لمحاكاة سكراتش */
+.scratch-block-move {
+    background-color: #4C97FF; /* أزرق الحركة */
+}
+
+.scratch-block-say {
+    background-color: #9966FF; /* بنفسجي المظهر */
+}
+
+.scratch-block-repeat {
+    background-color: #FFAB19; /* أصفر التحكم */
+    /* إضافة ذيل مميز لكتلة التكرار */
+    border-bottom-left-radius: 0; 
+    border-bottom-right-radius: 0;
+}
+
+/* محاكاة شكل "نتوء" كتلة سكراتش (اختياري) */
+.scratch-block::after {
+    content: '';
+    position: absolute;
+    right: -10px; /* موضع النتؤ */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: inherit; /* بنفس لون الكتلة */
+    border-radius: 50%;
+    /* لإخفاء الجزء العلوي والسفلي من الدائرة */
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: -1; /* ليكون خلف الكتلة الأساسية */
+}
+
+.scratch-block-repeat::before {
+    content: '';
+    position: absolute;
+    bottom: -15px; /* موضع الذيل */
+    right: 0;
+    width: 100%;
+    height: 15px;
+    background-color: inherit;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 100%, 60% 0, 40% 100%, 20% 0, 0 100%); /* شكل ذيل متعرج */
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+/* --- الفوتر (التذييل) --- */
+.footer {
+    background-color: var(--text-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9em;
